@@ -11,6 +11,12 @@ type MockRepository struct {
 	mock.Mock
 }
 
+func (m *MockLogsRepository) SaveLog(message string) error {
+	args := m.Called(message)
+	return args.Error(0)
+}
+
+
 func (m *MockRepository) SaveTax(amount float64) error {
 	args := m.Called(amount)
 	return args.Error(0)
